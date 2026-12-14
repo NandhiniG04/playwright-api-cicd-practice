@@ -1,0 +1,27 @@
+{
+  "name": "playwright-api-cicd-practice",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NandhiniG04/playwright-api-cicd-practice.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/NandhiniG04/playwright-api-cicd-practice/issues"
+  },
+  "homepage": "https://github.com/NandhiniG04/playwright-api-cicd-practice#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.12",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.0.2"
+  }
+}
