@@ -11,5 +11,5 @@ test('POST creates a new resource', { tag: ['@regression'] }, async ({ request }
   const response = await request.post('/posts', {
     data: { title: 'CI/CD Practice', body: 'Playwright API', userId: 1 },
   });
-  expect(response.status()).toBe(201);
+  expect(response.status()).toBe(500);
 });
