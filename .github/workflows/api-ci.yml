@@ -1,0 +1,48 @@
+name: Practice API Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag to run (@smoke or @regression)'
+        required: true
+        default: '@smoke'
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+    environment: qa
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+
+      - name: Run Playwright API Tests
+        env:
+          ENV: qa
+          BASE_URL: ${{ vars.BASE_URL }}
+          API_TOKEN: ${{ secrets.API_TOKEN }}
+        run: npx playwright test --project=api --grep "${{ github.event.inputs.tag || '@smoke' }}"
+
+      - name: Upload HTML Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: practice-report-${{ github.run_number }}
+          path: reports/
+          retention-days: 7
+
+      - name: Post Summary
+        if: always()
+        run: |
+          echo "### Practice Run #${{ github.run_number }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Trigger:** ${{ github.event_name }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Tag:** ${{ github.event.inputs.tag || '@smoke' }}" >> $GITHUB_STEP_SUMMARY
